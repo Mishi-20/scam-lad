@@ -4,20 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scam LAD - Iniciar Sesión</title>
-
     <link rel="stylesheet" href="style.css">
+    
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
-
-    <header>
-         <a href="index.html">
-            <img src="scamladlogo.jpeg" height="100" alt="Logo Scam LAD" href="/mv/index.html">
-        </a>
-        <p>Sistema de Cámaras de Seguridad</p>
-    </header>
-
     <div class="container">
         <h2>Iniciar Sesión</h2>
+        
+        <div id="message-area" style="color: #c00000; font-weight: bold; margin-bottom: 15px;"></div>
         
         <form action="login.php" method="POST">
             <label>Correo electrónico:</label>
@@ -25,7 +20,9 @@
 
             <label>Contraseña:</label>
             <input type="password" name="password" required>
-
+            
+            <div class="g-recaptcha" data-sitekey="TU_SITE_KEY"></div>
+            
             <button type="submit">Entrar</button>
         </form>
 
@@ -33,10 +30,22 @@
             <p>¿No tienes cuenta? <a href="register.html">Regístrate aquí</a></p>
         </div>
     </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const messageArea = document.getElementById('message-area');
 
-    <footer>
-        © 2025 Scam LAD
-    </footer>
-
-</body>
+            if (params.has('error')) {
+                // Muestra el mensaje de error (Paso 2 y 3)
+                messageArea.textContent = decodeURIComponent(params.get('error'));
+                
+            } else if (params.has('registro') && params.get('registro') === 'exitoso') {
+                // Muestra un mensaje de éxito después de registrarse
+                messageArea.textContent = '¡Registro exitoso! Por favor, inicia sesión.';
+                messageArea.style.color = 'green';
+            }
+        });
+    </script>
+    </body>
 </html>
